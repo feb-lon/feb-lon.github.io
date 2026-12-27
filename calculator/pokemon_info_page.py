@@ -332,11 +332,10 @@ def pokemon_info_page_server(input: Inputs, output: Outputs, session: Session, g
 
         dmg_values = {val: dmg_values.count(val) for val in np.unique(dmg_values)}
 
-        ax = graph_factory.dmg_spread_only_observed(min(dmg_values), max(dmg_values), dmg_values)
+        ax = graph_factory.dmg_spread_only_observed(min(dmg_values), max(dmg_values), dmg_values.values())
         ax.set_title("Confusion Damage")
         ax.set_xlabel("dmg")
         ax.set_ylabel("likelihood")
         if not ax:
             SilentException()
-
         return ax
